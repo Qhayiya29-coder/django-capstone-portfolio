@@ -224,3 +224,4 @@ class Command(BaseCommand):
         self.stdout.write('  Journalists: journalist1/journalist123, journalist2/journalist123')
 
 
+

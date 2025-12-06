@@ -84,3 +84,4 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('\nSuccessfully set up all groups and permissions!'))
 
 
+

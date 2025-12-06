@@ -1,6 +1,8 @@
-# News Portal - Django News Application
+# Django News Portal
 
-A comprehensive Django-based news portal application with role-based access control, subscription management, email notifications, and Twitter/X integration.
+## Description
+
+A comprehensive Django-based news portal application with role-based access control, subscription management, email notifications, and Twitter/X integration. This application allows readers to subscribe to publishers and journalists, journalists to create and publish articles, and editors to review and approve content before publication.
 
 ## Features
 
@@ -16,60 +18,25 @@ A comprehensive Django-based news portal application with role-based access cont
 - **Comprehensive Admin Interface** with customizations
 - **Unit and Integration Tests** for all components
 
-## Project Structure
-
-```
-news_portal/
-├── manage.py
-├── requirements.txt
-├── .env.example
-├── README.md
-├── news_portal/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-└── news/
-    ├── models.py
-    ├── views.py
-    ├── api_views.py
-    ├── serializers.py
-    ├── urls.py
-    ├── api_urls.py
-    ├── forms.py
-    ├── signals.py
-    ├── admin.py
-    ├── tests.py
-    ├── management/
-    │   └── commands/
-    │       ├── setup_groups.py
-    │       └── create_sample_data.py
-    ├── templates/
-    │   ├── base.html
-    │   ├── home.html
-    │   ├── article_list.html
-    │   ├── article_detail.html
-    │   └── registration/
-    └── static/
-        ├── css/
-        └── js/
-```
-
-## Installation
-
-### Prerequisites
+## Prerequisites
 
 - Python 3.8 or higher
-- MariaDB/MySQL database server
 - pip (Python package manager)
+- Docker (optional, for containerized deployment)
+- MariaDB/MySQL (optional, SQLite used by default for development)
 
-### Step 1: Clone the Repository
+## Installation & Setup
+
+### Method 1: Local Development with Virtual Environment
+
+1. Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd News_app
+git clone https://github.com/Qhayiya29-coder/django-capstone-portfolio.git
+cd django-capstone-portfolio
 ```
 
-### Step 2: Create Virtual Environment
+2. Create and activate virtual environment:
 
 ```bash
 python -m venv venv
@@ -81,114 +48,145 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+3. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Database Setup
+4. Configure environment variables:
 
-1. Create a MariaDB database:
+   - Create a `.env` file in the project root
+   - Add your configuration (see Environment Variables section below)
 
-```sql
-CREATE DATABASE news_portal_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'your_db_user'@'localhost' IDENTIFIED BY 'your_db_password';
-GRANT ALL PRIVILEGES ON news_portal_db.* TO 'your_db_user'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-2. Install MySQL client libraries:
+5. Run migrations:
 
 ```bash
-# On Ubuntu/Debian
-sudo apt-get install default-libmysqlclient-dev
-
-# On Windows (using conda)
-conda install mysqlclient
-
-# Or use pip (may require Visual C++ Build Tools on Windows)
-pip install mysqlclient
-```
-
-### Step 5: Environment Configuration
-
-1. Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-2. Edit `.env` and configure the following:
-
-```env
-# Django Settings
-SECRET_KEY=your-secret-key-here
-DEBUG=True
-
-# Database Configuration
-DB_NAME=news_portal_db
-DB_USER=your_db_user
-DB_PASSWORD=your_db_password
-DB_HOST=localhost
-DB_PORT=3306
-
-# Email Configuration (Gmail SMTP)
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USE_TLS=True
-EMAIL_HOST_USER=your-email@gmail.com
-EMAIL_HOST_PASSWORD=your-app-password
-
-# Twitter/X API Configuration
-TWITTER_API_KEY=your-twitter-api-key
-TWITTER_API_SECRET=your-twitter-api-secret
-TWITTER_ACCESS_TOKEN=your-twitter-access-token
-TWITTER_ACCESS_TOKEN_SECRET=your-twitter-access-token-secret
-TWITTER_BEARER_TOKEN=your-twitter-bearer-token
-```
-
-**Note:** For Gmail, you'll need to generate an App Password:
-1. Go to Google Account settings
-2. Security → 2-Step Verification → App passwords
-3. Generate a password for "Mail"
-
-### Step 6: Run Migrations
-
-```bash
-python manage.py makemigrations
 python manage.py migrate
-```
-
-### Step 7: Set Up Groups and Permissions
-
-```bash
 python manage.py setup_groups
 ```
 
-This command creates three groups (READERs, EDITORs, JOURNALISTs) and assigns appropriate permissions.
-
-### Step 8: Create Sample Data (Optional)
-
-```bash
-python manage.py create_sample_data
-```
-
-This creates sample users, publishers, articles, and newsletters for testing.
-
-### Step 9: Create Superuser
+6. Create superuser (optional):
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### Step 10: Run Development Server
+7. Create sample data (optional):
+
+```bash
+python manage.py create_sample_data
+```
+
+8. Run the development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Visit `http://127.0.0.1:8000` in your browser.
+The application will be available at `http://127.0.0.1:8000`
+
+### Method 2: Docker Deployment
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Qhayiya29-coder/django-capstone-portfolio.git
+cd django-capstone-portfolio
+```
+
+2. Create a `.env` file with your configuration (see Environment Variables section)
+
+3. Build the Docker image:
+
+```bash
+docker build -t django-capstone .
+```
+
+4. Run the container:
+
+```bash
+docker run -p 8000:8000 --env-file .env django-capstone
+```
+
+   Or use docker-compose:
+
+```bash
+docker-compose up
+```
+
+The application will be available at `http://localhost:8000`
+
+## Environment Variables
+
+Create a `.env` file with the following variables:
+
+- `SECRET_KEY`: Django secret key (generate using `python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'`)
+- `DEBUG`: Set to `False` in production, `True` for development
+- `ALLOWED_HOSTS`: Comma-separated list of allowed hosts (e.g., `localhost,127.0.0.1,yourdomain.com`)
+- `USE_SQLITE`: Set to `True` for SQLite (default) or `False` for MariaDB/MySQL
+- `DB_NAME`: Database name (if using MariaDB/MySQL)
+- `DB_USER`: Database user (if using MariaDB/MySQL)
+- `DB_PASSWORD`: Database password (if using MariaDB/MySQL)
+- `DB_HOST`: Database host (default: `localhost`)
+- `DB_PORT`: Database port (default: `3306`)
+- `EMAIL_HOST`: SMTP server (e.g., `smtp.gmail.com`)
+- `EMAIL_PORT`: SMTP port (e.g., `587`)
+- `EMAIL_USE_TLS`: Set to `True` for TLS
+- `EMAIL_HOST_USER`: Your email address
+- `EMAIL_HOST_PASSWORD`: Your email app password
+- `TWITTER_API_KEY`: Twitter API key (optional)
+- `TWITTER_API_SECRET`: Twitter API secret (optional)
+- `TWITTER_ACCESS_TOKEN`: Twitter access token (optional)
+- `TWITTER_ACCESS_TOKEN_SECRET`: Twitter access token secret (optional)
+- `TWITTER_BEARER_TOKEN`: Twitter bearer token (optional)
+
+## Documentation
+
+Comprehensive API and code documentation is available in the `docs/` directory. To view:
+
+1. Navigate to `docs/build/html/`
+2. Open `index.html` in a web browser
+
+To regenerate documentation:
+
+```bash
+cd docs
+make html
+# Or on Windows:
+python -m sphinx -b html source build/html
+```
+
+## Project Structure
+
+```
+django-capstone-portfolio/
+├── news/                    # Main application
+│   ├── models.py           # Database models
+│   ├── views.py            # View functions
+│   ├── api_views.py        # REST API views
+│   ├── serializers.py      # API serializers
+│   ├── forms.py            # Django forms
+│   ├── urls.py             # URL patterns
+│   ├── admin.py            # Admin configuration
+│   ├── signals.py          # Django signals
+│   ├── tests.py            # Test suite
+│   ├── management/         # Management commands
+│   ├── templates/          # HTML templates
+│   └── static/             # Static files
+├── news_portal/            # Project configuration
+│   ├── settings.py         # Django settings
+│   ├── urls.py             # Root URL config
+│   └── wsgi.py             # WSGI config
+├── docs/                   # Sphinx documentation
+│   ├── source/             # Documentation source
+│   └── build/              # Generated documentation
+├── Dockerfile              # Docker configuration
+├── docker-compose.yml      # Docker Compose config
+├── requirements.txt        # Python dependencies
+├── .gitignore             # Git ignore rules
+└── manage.py              # Django management script
+```
 
 ## User Roles
 
@@ -210,9 +208,7 @@ Visit `http://127.0.0.1:8000` in your browser.
 
 ## API Documentation
 
-### Authentication
-
-The API uses Token Authentication. Get your token:
+The REST API uses Token Authentication. Get your token:
 
 ```bash
 POST /api/token/
@@ -224,210 +220,29 @@ Content-Type: application/json
 }
 ```
 
-Response:
-```json
-{
-    "token": "your_auth_token"
-}
-```
+### Available Endpoints
 
-Use the token in subsequent requests:
+- `GET /api/articles/subscribed/` - Get articles from subscribed sources
+- `GET /api/articles/publisher/{id}/` - Get articles by publisher
+- `GET /api/articles/journalist/{id}/` - Get articles by journalist
+- `GET /api/publishers/` - List all publishers
 
-```bash
-Authorization: Token your_auth_token
-```
+See the full API documentation in `docs/build/html/api.html`
 
-### Endpoints
+## Testing
 
-#### Get Subscribed Articles
-```http
-GET /api/articles/subscribed/
-Authorization: Token your_auth_token
-```
-
-Returns paginated list of articles from user's subscribed publishers and journalists.
-
-#### Get Publisher Articles
-```http
-GET /api/articles/publisher/{publisher_id}/
-Authorization: Token your_auth_token
-```
-
-Returns paginated list of approved articles from a specific publisher.
-
-#### Get Journalist Articles
-```http
-GET /api/articles/journalist/{journalist_id}/
-Authorization: Token your_auth_token
-```
-
-Returns paginated list of approved articles from a specific journalist.
-
-#### List Publishers
-```http
-GET /api/publishers/
-Authorization: Token your_auth_token
-```
-
-Returns list of all publishers.
-
-### Pagination
-
-All article endpoints support pagination:
-- `page`: Page number (default: 1)
-- `page_size`: Items per page (default: 20, max: 100)
-
-Example:
-```http
-GET /api/articles/subscribed/?page=2&page_size=10
-```
-
-## Running Tests
-
-Run all tests:
+Run the test suite:
 
 ```bash
 python manage.py test
 ```
 
-Run specific test classes:
-
-```bash
-python manage.py test news.tests.UserModelTests
-python manage.py test news.tests.APITests
-```
-
-Run with coverage:
-
-```bash
-pip install coverage
-coverage run --source='.' manage.py test
-coverage report
-coverage html
-```
-
-## Deployment
-
-### Production Settings
-
-1. Set `DEBUG=False` in `.env`
-2. Set a strong `SECRET_KEY`
-3. Configure `ALLOWED_HOSTS` in settings.py
-4. Use a production WSGI server (e.g., Gunicorn)
-5. Set up a reverse proxy (e.g., Nginx)
-6. Use a production database
-7. Configure static files serving
-8. Set up SSL/HTTPS
-
-### Example Gunicorn Configuration
-
-```bash
-pip install gunicorn
-gunicorn news_portal.wsgi:application --bind 0.0.0.0:8000
-```
-
-### Static Files
-
-```bash
-python manage.py collectstatic
-```
-
-## Management Commands
-
-### setup_groups
-
-Creates groups and assigns permissions:
-
-```bash
-python manage.py setup_groups
-```
-
-### create_sample_data
-
-Creates sample data for development:
-
-```bash
-python manage.py create_sample_data
-```
-
-## Email Configuration
-
-The application sends email notifications when articles are approved. Configure email settings in `.env`:
-
-- **Gmail SMTP**: Use App Password (not regular password)
-- **Other Providers**: Adjust `EMAIL_HOST` and `EMAIL_PORT` accordingly
-
-## Twitter/X Integration
-
-To enable Twitter/X posting:
-
-1. Create a Twitter Developer account
-2. Create an app and get API credentials
-3. Add credentials to `.env`
-4. The application will automatically post when articles are approved
-
-**Note:** Twitter API v2 requires Bearer Token or OAuth 1.0a. The current implementation supports Bearer Token. For OAuth 1.0a, you may need to install `requests-oauthlib`.
-
-## Security Features
-
-- CSRF protection enabled
-- Secure password hashing (Django's default PBKDF2)
-- SQL injection prevention (Django ORM)
-- XSS protection (Django's auto-escaping)
-- Permission-based access control
-- Token-based API authentication
-
-## Troubleshooting
-
-### Database Connection Issues
-
-- Verify MariaDB is running
-- Check database credentials in `.env`
-- Ensure database exists and user has permissions
-- Check firewall settings
-
-### Email Not Sending
-
-- Verify email credentials in `.env`
-- For Gmail, ensure App Password is used (not regular password)
-- Check spam folder
-- Verify `EMAIL_BACKEND` in settings
-
-### Twitter Posting Not Working
-
-- Verify API credentials in `.env`
-- Check Twitter API rate limits
-- Review logs for error messages
-- Ensure Bearer Token has write permissions
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Write/update tests
-5. Submit a pull request
-
 ## License
 
 This project is licensed under the MIT License.
 
-## Support
+## Contact
 
-For issues and questions:
-- Check the documentation
-- Review the test files for usage examples
-- Open an issue on GitHub
+GitHub: [Qhayiya29-coder](https://github.com/Qhayiya29-coder)
 
-## Acknowledgments
-
-- Django Framework
-- Django REST Framework
-- Bootstrap 5
-- Bootstrap Icons
-
----
-
-**Built with Django 4.2+**
-
-
+Repository: https://github.com/Qhayiya29-coder/django-capstone-portfolio.git
